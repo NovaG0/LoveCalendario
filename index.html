@@ -134,6 +134,10 @@ body{
 .ed-day h3 button{border:1px solid #cdbfa6; background:#faf5ea; border-radius:6px; padding:4px 9px; font-size:12px; cursor:pointer}
 .ed-day textarea,.ed-day input{width:100%; border:1px solid #d8cdb7; border-radius:8px; padding:8px; font:14px system-ui; margin-bottom:6px}
 .ed-day textarea{min-height:84px; resize:vertical}
+.ed-day .quick{display:flex; flex-wrap:wrap; gap:3px; margin:2px 0 4px}
+.ed-day .quick button{border:1px solid #e3d9c6; background:#faf5ea; border-radius:6px; font-size:18px; line-height:1; padding:4px 5px; cursor:pointer}
+.ed-day .quick button:hover{background:#f1e3c2}
+.ed-day input.emo{font-size:20px; max-width:120px}
 .ed-day label{font-size:11px; color:#777; display:block; margin-bottom:2px; text-transform:uppercase; letter-spacing:.05em}
 </style>
 </head>
@@ -168,7 +172,7 @@ body{
     <span>Probar fecha:</span>
     <select id="edSim"></select>
     <button id="edReset">Reiniciar “abiertos” de este navegador</button>
-    <span style="color:#666">Al guardar, elige este mismo archivo HTML y se actualiza solo (Chrome o Edge en computador).</span>
+    <span style="color:#666">Al guardar se descarga el index.html actualizado (en la web publicada) o se reescribe el archivo (si lo abriste desde tu computador con Chrome/Edge).</span>
   </div>
   <div class="ed-body" id="edBody"></div>
 </div>
@@ -183,30 +187,30 @@ const ALLOW_PAST = false;   // true = permite abrir días anteriores que no se a
 
 /* =================== CONTENIDO (lo reescribe el botón Guardar) =================== */
 const DATA = /*DATA_START*/{
-"1":{"m":"Hoy empieza nuestra cuenta regresiva a la Navidad, y la mejor parte eres tú. 💚","l":"","t":""},
-"2":{"m":"Si pudiera envolver tu sonrisa, sería el mejor regalo del árbol. 🎁","l":"","t":""},
-"3":{"m":"Eres mi persona favorita en todas las estaciones, pero en diciembre más. ✨","l":"","t":""},
-"4":{"m":"Hoy te mereces chocolate caliente y un abrazo largo. ☕","l":"","t":""},
-"5":{"m":"Tu risa suena mejor que cualquier villancico. 🎶","l":"","t":""},
-"6":{"m":"Gracias por hacer mi vida más bonita cada día. 🌟","l":"","t":""},
-"7":{"m":"Mi deseo de Navidad ya se cumplió: tenerte. 🕯️","l":"","t":""},
-"8":{"m":"Eres la luz más linda de mi árbol. 🎄","l":"","t":""},
-"9":{"m":"Eres dulce, fuerte y hermosa… como el mejor dulce de la caja. 🍬","l":"","t":""},
-"10":{"m":"Hoy abrígate bien, que yo me encargo de calentarte el corazón. 🧤","l":"","t":""},
-"11":{"m":"Guapa, ¿ya te lo dije hoy? Pues te lo digo otra vez. 💕","l":"","t":""},
-"12":{"m":"Contigo hasta los días nublados brillan. ☀️","l":"","t":""},
-"13":{"m":"Pide un deseo, que esta noche las estrellas están de nuestro lado. ⭐","l":"","t":""},
-"14":{"m":"Tengo planes para ti… pronto te cuento. 😉","l":"","t":""},
-"15":{"m":"Mitad del camino y cada día te quiero más. 🎁","l":"","t":""},
-"16":{"m":"Eres mi calcetín favorito: contigo todo es más cálido. 🧦","l":"","t":""},
-"17":{"m":"Hoy mereces una película, una manta y mimos. 🍿","l":"","t":""},
-"18":{"m":"Qué suerte la mía de caminar la vida contigo. 💝","l":"","t":""},
-"19":{"m":"Eres más linda que cualquier muñeco de nieve. ⛄","l":"","t":""},
-"20":{"m":"Faltan pocos días, ¡y ya quiero abrazarte! 🛍️","l":"","t":""},
-"21":{"m":"Te escribí esto desde el corazón: gracias por existir. 💌","l":"","t":""},
-"22":{"m":"Si fueras un reno, serías el que guía el trineo. 🦌","l":"","t":""},
-"23":{"m":"Mañana es Nochebuena, pero hoy ya eres mi regalo. ☕","l":"","t":""},
-"24":{"m":"¡Feliz Navidad, mi amor! Eres el mejor regalo de mi vida. 🎅❤️","l":"","t":""}
+"1":{"m":"Hoy empieza nuestra cuenta regresiva a la Navidad, y la mejor parte eres tú. 💚","l":"","t":"","e":"🧝"},
+"2":{"m":"Si pudiera envolver tu sonrisa, sería el mejor regalo del árbol. 🎁","l":"","t":"","e":"🌿"},
+"3":{"m":"Eres mi persona favorita en todas las estaciones, pero en diciembre más. ✨","l":"","t":"","e":"🔔"},
+"4":{"m":"Hoy te mereces chocolate caliente y un abrazo largo. ☕","l":"","t":"","e":"❄️"},
+"5":{"m":"Tu risa suena mejor que cualquier villancico. 🎶","l":"","t":"","e":"🍪"},
+"6":{"m":"Gracias por hacer mi vida más bonita cada día. 🌟","l":"","t":"","e":"🎀"},
+"7":{"m":"Mi deseo de Navidad ya se cumplió: tenerte. 🕯️","l":"","t":"","e":"🕯️"},
+"8":{"m":"Eres la luz más linda de mi árbol. 🎄","l":"","t":"","e":"🎄"},
+"9":{"m":"Eres dulce, fuerte y hermosa… como el mejor dulce de la caja. 🍬","l":"","t":"","e":"🍬"},
+"10":{"m":"Hoy abrígate bien, que yo me encargo de calentarte el corazón. 🧤","l":"","t":"","e":"🧤"},
+"11":{"m":"Guapa, ¿ya te lo dije hoy? Pues te lo digo otra vez. 💕","l":"","t":"","e":"🔮"},
+"12":{"m":"Contigo hasta los días nublados brillan. ☀️","l":"","t":"","e":"🍃"},
+"13":{"m":"Pide un deseo, que esta noche las estrellas están de nuestro lado. ⭐","l":"","t":"","e":"⭐"},
+"14":{"m":"Tengo planes para ti… pronto te cuento. 😉","l":"","t":"","e":"🍭"},
+"15":{"m":"Mitad del camino y cada día te quiero más. 🎁","l":"","t":"","e":"🎁"},
+"16":{"m":"Eres mi calcetín favorito: contigo todo es más cálido. 🧦","l":"","t":"","e":"🧦"},
+"17":{"m":"Hoy mereces una película, una manta y mimos. 🍿","l":"","t":"","e":"💝"},
+"18":{"m":"Qué suerte la mía de caminar la vida contigo. 💝","l":"","t":"","e":"💂"},
+"19":{"m":"Eres más linda que cualquier muñeco de nieve. ⛄","l":"","t":"","e":"⛄"},
+"20":{"m":"Faltan pocos días, ¡y ya quiero abrazarte! 🛍️","l":"","t":"","e":"🛍️"},
+"21":{"m":"Te escribí esto desde el corazón: gracias por existir. 💌","l":"","t":"","e":"💌"},
+"22":{"m":"Si fueras un reno, serías el que guía el trineo. 🦌","l":"","t":"","e":"🦌"},
+"23":{"m":"Mañana es Nochebuena, pero hoy ya eres mi regalo. ☕","l":"","t":"","e":"☕"},
+"24":{"m":"¡Feliz Navidad, mi amor! Eres el mejor regalo de mi vida. 🎅❤️","l":"","t":"","e":"🎅"}
 }/*DATA_END*/;
 
 /* =================== TABLERO =================== */
@@ -238,6 +242,8 @@ const TILES = [
  {d:24,a:"11/28/19/33", m:"25/1/29/7",c:"bright",e:"🎅"}
 ];
 const LIGHT_TEXT = {red:1, bright:1};
+const emojiOf = d => ((DATA[d] && DATA[d].e) || '').trim() || TILES.find(t=>t.d===d).e;
+const QUICK = ['🎁','🎄','🎅','🤶','⛄','❄️','⭐','🌟','✨','🔔','🕯️','🧦','🍪','🍬','🍭','☕','🍫','🧁','🦌','🧝','💌','💝','💕','❤️','😘','🥰','😍','🌹','💋','🐶','🐾','🎶','🍷','🥂','🎉','🌙'];
 
 /* =================== UTILIDADES =================== */
 const $ = id => document.getElementById(id);
@@ -283,7 +289,7 @@ function render(){
     b.setAttribute('aria-label','Día '+t.d);
     b.innerHTML =
       '<span class="n">'+pad(t.d)+'<span class="w">'+weekday(t.d)+'</span></span>'+
-      '<span class="e">'+t.e+'</span>'+
+      '<span class="e">'+emojiOf(t.d)+'</span>'+
       '<span class="b">'+(isOpen?'✓ ABIERTO':'¡HOY!')+'</span>';
     b.addEventListener('click',()=>onTile(t.d,b));
     board.appendChild(b);
@@ -318,7 +324,7 @@ function onTile(d,el){
 
 function showGift(d, burstIt){
   const tile=TILES.find(t=>t.d===d), data=DATA[d]||{m:'',l:'',t:''};
-  $('cEmoji').textContent=tile.e;
+  $('cEmoji').textContent=emojiOf(d);
   $('cDia').textContent='Regalo '+d+' · '+weekday(d);
   $('cMsg').textContent=data.m || 'Hoy tu regalo es un abrazo enorme 🤍';
   const a=$('cLink');
@@ -359,7 +365,7 @@ function openEditor(){
   }
   let draft=null; try{ draft=JSON.parse(ls.get('adv_draft')||'null'); }catch(e){}
   work = draft || JSON.parse(JSON.stringify(DATA));
-  for(let d=1; d<=24; d++) if(!work[d]) work[d]={m:'',l:'',t:''};
+  for(let d=1; d<=24; d++) if(!work[d]) work[d]={m:'',l:'',t:'',e:''};
   const body=$('edBody'); body.innerHTML='';
   for(let d=1; d<=24; d++){
     const tile=TILES.find(t=>t.d===d);
@@ -368,11 +374,17 @@ function openEditor(){
       '<h3><span>'+tile.e+' Día '+d+' · '+weekday(d).toLowerCase()+'</span><button type="button">Vista previa</button></h3>'+
       '<label>Frase o texto</label><textarea></textarea>'+
       '<label>Enlace (opcional)</label><input type="text" placeholder="https://...">'+
-      '<label>Texto del botón del enlace (opcional)</label><input type="text" placeholder="Abrir enlace 💌">';
-    const [ta,li,lt]=[box.querySelector('textarea'),...box.querySelectorAll('input')];
-    ta.value=work[d].m||''; li.value=work[d].l||''; lt.value=work[d].t||'';
-    const upd=()=>{ work[d]={m:ta.value,l:li.value,t:lt.value}; ls.set('adv_draft',JSON.stringify(work)); };
-    [ta,li,lt].forEach(x=>x.addEventListener('input',upd));
+      '<label>Texto del botón del enlace (opcional)</label><input type="text" placeholder="Abrir enlace 💌">'+
+      '<label>Emoji del día (se ve en el calendario y al abrir)</label><input type="text" maxlength="8" placeholder="'+tile.e+'" class="emo">'+
+      '<div class="quick"></div>';
+    const [ta,li,lt,em]=[box.querySelector('textarea'),...box.querySelectorAll('input')];
+    ta.value=work[d].m||''; li.value=work[d].l||''; lt.value=work[d].t||''; em.value=work[d].e||'';
+    const hs=box.querySelector('h3 span');
+    const upd=()=>{ work[d]={m:ta.value,l:li.value,t:lt.value,e:em.value}; ls.set('adv_draft',JSON.stringify(work)); hs.textContent=(em.value.trim()||tile.e)+' Día '+d+' · '+weekday(d).toLowerCase(); };
+    [ta,li,lt,em].forEach(x=>x.addEventListener('input',upd));
+    const q=box.querySelector('.quick');
+    QUICK.forEach(x=>{ const bt=document.createElement('button'); bt.type='button'; bt.textContent=x; bt.onclick=()=>{ em.value=x; upd(); }; q.appendChild(bt); });
+    upd();
     box.querySelector('button').onclick=()=>{
       const old=DATA[d]; DATA[d]=work[d]; showGift(d,false); DATA[d]=old;
     };
@@ -393,31 +405,47 @@ $('edClose').onclick=()=>$('editor').classList.remove('show');
 const S0='/*DATA'+'_START*/', S1='/*DATA'+'_END*/';
 $('edSave').onclick=async()=>{
   const json=JSON.stringify(work,null,0).replace(/</g,'\\u003c').replace(/\},"/g,'},\n"');
-  try{
-    let handle=null, src;
-    if(window.showOpenFilePicker){
-      toast('Elige ESTE mismo archivo HTML para actualizarlo',4000);
-      [handle]=await showOpenFilePicker({types:[{description:'Archivo HTML',accept:{'text/html':['.html','.htm']}}]});
-      src=await (await handle.getFile()).text();
-    } else {
-      src=await (await fetch(location.href.split('#')[0].split('?')[0],{cache:'no-store'})).text();
-    }
+  const build=src=>{
     const a=src.indexOf(S0), b=src.indexOf(S1);
     if(a<0||b<0||b<a) throw new Error('No encontré el bloque de datos en ese archivo. ¿Elegiste el archivo correcto?');
-    const next=src.slice(0,a+S0.length)+json+src.slice(b);
-    if(handle){
-      const w=await handle.createWritable(); await w.write(next); await w.close();
-    } else {
-      const blob=new Blob([next],{type:'text/html'});
-      const l=document.createElement('a'); l.href=URL.createObjectURL(blob); l.download='calendario-adviento.html'; l.click();
+    return src.slice(0,a+S0.length)+json+src.slice(b);
+  };
+  const download=text=>{
+    const l=document.createElement('a');
+    l.href=URL.createObjectURL(new Blob([text],{type:'text/html'}));
+    l.download='index.html'; document.body.appendChild(l); l.click(); l.remove();
+  };
+  const hosted=/^https?:/.test(location.protocol);
+  let next=null;
+  try{
+    if(hosted){
+      // Web publicada: no se puede escribir en el servidor. Descargamos el index.html ya actualizado.
+      const src=await (await fetch(location.href.split('#')[0].split('?')[0],{cache:'no-store'})).text();
+      download(build(src));
+      alert('Listo: se descargó "index.html" con tus cambios.\n\nSúbelo a tu repositorio de GitHub (Add file → Upload files), reemplazando el anterior, y haz Commit. En 1–2 minutos la web se actualiza.');
+      return;
     }
+    // Archivo abierto desde el computador (Chrome/Edge): se reescribe el mismo archivo.
+    if(!window.showOpenFilePicker) throw new Error('Este navegador no permite guardar directo en el archivo');
+    toast('Elige ESTE mismo archivo HTML para actualizarlo',4000);
+    const [handle]=await showOpenFilePicker({types:[{description:'Archivo HTML',accept:{'text/html':['.html','.htm']}}]});
+    next=build(await (await handle.getFile()).text());
+    let perm=await handle.queryPermission({mode:'readwrite'});
+    if(perm!=='granted') perm=await handle.requestPermission({mode:'readwrite'});
+    if(perm!=='granted') throw new Error('Permiso de escritura denegado');
+    const w=await handle.createWritable(); await w.write(next); await w.close();
     ls.del('adv_draft');
-    toast(handle?'¡Guardado! Recargando…':'Descargado: reemplaza tu archivo con este y recarga',3000);
-    if(handle) setTimeout(()=>location.reload(),1300);
+    toast('¡Guardado! Recargando…',3000);
+    setTimeout(()=>location.reload(),1300);
   }catch(err){
     if(err && err.name==='AbortError') return;
-    try{ await navigator.clipboard.writeText(json); }catch(e){}
-    alert('No pude escribir el archivo automáticamente ('+(err&&err.message||err)+').\n\nTus cambios siguen guardados en este navegador. Usa Chrome o Edge en un computador, abre el archivo desde ahí y vuelve a pulsar Guardar.');
+    if(next){ // no se pudo escribir directo: descargamos el archivo ya actualizado
+      download(next);
+      alert('No pude escribir directo en el archivo, pero se descargó "index.html" con tus cambios.\n\nReemplaza tu archivo con ese (o súbelo a GitHub).');
+    } else {
+      try{ await navigator.clipboard.writeText(json); }catch(e){}
+      alert('No pude guardar ('+(err&&err.message||err)+').\n\nTus cambios siguen guardados en este navegador. Prueba de nuevo desde Chrome o Edge en un computador.');
+    }
   }
 };
 
