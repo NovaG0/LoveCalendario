@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="Adviento">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest?v=2">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=2">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
@@ -171,8 +171,9 @@ body{
   <div class="ed-tools">
     <span>Probar fecha:</span>
     <select id="edSim"></select>
+    <button id="edToken">🔑 Token de GitHub</button>
     <button id="edReset">Reiniciar “abiertos” de este navegador</button>
-    <span style="color:#666">Al guardar se descarga el index.html actualizado (en la web publicada) o se reescribe el archivo (si lo abriste desde tu computador con Chrome/Edge).</span>
+    <span style="color:#666">En la web publicada, “Guardar cambios” guarda directo en GitHub (la primera vez pide un token). Abierto desde el computador, reescribe el archivo.</span>
   </div>
   <div class="ed-body" id="edBody"></div>
 </div>
@@ -187,29 +188,32 @@ const ALLOW_PAST = false;   // true = permite abrir días anteriores que no se a
 
 /* =================== CONTENIDO (lo reescribe el botón Guardar) =================== */
 const DATA = /*DATA_START*/{"1":{"m":"Te amo con todo mi corazón, esta es nuestra segunda navidad como novios y la primera en la que estaremos juntos, ya anhelo que llegues para poder estar conmigo y que podamos hacer muchas cosas juntos, como primer regalo algo para que relajes mientras pasa el tiempo.","l":"https://www.farmatodo.com.co/producto/256100355-mascarilla-medicube-pdrn-pink-collagen-gel-mask-sobre-x-1-und","t":"Oprimeme corazon de melon 🫢","e":"💕"},
-"2":{"m":"Si pudiera envolver tu sonrisa, sería el mejor regalo del árbol. 🎁","l":"","t":"","e":""},
-"3":{"m":"Eres mi persona favorita en todas las estaciones, pero en diciembre más. ✨","l":"","t":"","e":""},
-"4":{"m":"Hoy te mereces chocolate caliente y un abrazo largo. ☕","l":"","t":"","e":""},
-"5":{"m":"Tu risa suena mejor que cualquier villancico. 🎶","l":"","t":"","e":""},
+"2":{"m":"El día de hoy la sorpresa es una canción que te quiero dedicar por ser una gran mujer, novia, hija, hermana, trabajadora social, persona, mamá de chimu, amiga y todas las cualidades con las que se pueden describir a un ser tan hermoso como lo eres tu.","l":"https://music.apple.com/co/album/enculado/1688724034?i=1688724038&l=en-GB","t":"Escucha me mi amor bonito ❤️","e":""},
+"3":{"m":"El regalo de hoy es un bono para ir a cine junticos y ver la peli que te guste sin que yo me pueda oponer, no importa cual sea o en su defecto que veamos una peli en la casa pero la que tu quieras.","l":"","t":"","e":""},
+"4":{"m":"Ni modo, el clima dice que va a hacer mucho calor, toco pedirse un Mcflurry para estos calores, la platica ya esta rappi, tu solo pide mi vida preciosa ","l":"","t":"Mcflurryyyyyy 🍨","e":"🤶"},
+"5":{"m":"Hoy es el primer día que te voy a dar un spoiler de tu regalo del 24, el día 20 vamos a ir a comprar algo que tiene que ver con tu regalo del 24 así que debes estar muy pendiente.","l":"","t":"","e":"⭐"},
 "6":{"m":"Gracias por hacer mi vida más bonita cada día. 🌟","l":"","t":"","e":""},
 "7":{"m":"Mi deseo de Navidad ya se cumplió y ser tu novio, ahora solo falta el vivir juntos, pero por el momento lo que haremos es hacer una casita de jengibre juntos","l":"","t":"","e":""},
 "8":{"m":"El regalo de hoy es todas las gomitas que te puedas comer mi princesa","l":"","t":"","e":""},
 "9":{"m":"Eres dulce, fuerte y hermosa… como el mejor dulce de la caja. 🍬","l":"","t":"","e":""},
-"10":{"m":"Hoy abrígate bien, que yo me encargo de calentarte el corazón. 🧤","l":"","t":"","e":""},
+"10":{"m":"Hoy abrígate bien, que yo me encargo de calentarte el corazón. 🧤","l":"","t":"","e":"✨"},
 "11":{"m":"Guapa, ¿ya te lo dije hoy? Pues te lo digo otra vez. 💕","l":"","t":"","e":""},
-"12":{"m":"Contigo hasta los días nublados brillan. ☀️","l":"","t":"","e":""},
+"12":{"m":"Contigo hasta los días nublados brillan. ☀️","l":"","t":"","e":"🌹"},
 "13":{"m":"Pide un deseo, que esta noche las estrellas están de nuestro lado. ⭐","l":"","t":"","e":""},
 "14":{"m":"Tengo planes para ti… pronto te cuento. 😉","l":"","t":"","e":""},
 "15":{"m":"Mitad del camino y cada día te quiero más. 🎁","l":"","t":"","e":""},
-"16":{"m":"Eres mi calcetín favorito: contigo todo es más cálido. 🧦","l":"","t":"","e":""},
+"16":{"m":"Eres mi calcetín favorito: contigo todo es más cálido. 🧦","l":"","t":"","e":"💌"},
 "17":{"m":"Hoy mereces una película, una manta y mimos. 🍿","l":"","t":"","e":""},
 "18":{"m":"Qué suerte la mía de caminar la vida contigo. 💝","l":"","t":"","e":""},
-"19":{"m":"Eres más linda que cualquier muñeco de nieve. ⛄","l":"","t":"","e":""},
-"20":{"m":"Faltan pocos días, ¡y ya quiero abrazarte! 🛍️","l":"","t":"","e":""},
-"21":{"m":"Te escribí esto desde el corazón: gracias por existir. 💌","l":"","t":"","e":""},
+"19":{"m":"Hoy si te robo el regalo, por que hoy nos vemossss, asi que el regalo son muchos besos.","l":"","t":"","e":""},
+"20":{"m":"Hora de ir de shopping mi vida preciosa, vamos vamos, no te quedes en la camita, vamosssss","l":"","t":"","e":""},
+"21":{"m":"Te escribí esto desde el corazón: gracias por existir. 💌","l":"","t":"","e":"☕"},
 "22":{"m":"Si fueras un reno, serías el que guía el trineo. 🦌","l":"","t":"","e":""},
-"23":{"m":"Mañana es Nochebuena, pero hoy ya eres mi regalo. ☕","l":"","t":"","e":""},
-"24":{"m":"¡Feliz Navidad, mi amor! Eres el mejor regalo de mi vida. 🎅❤️","l":"","t":"","e":""}}/*DATA_END*/;
+"23":{"m":"Mañana es Nochebuena, pero hoy ya eres mi regalo. ☕","l":"","t":"","e":"🥂"},
+"24":{"m":"Técnicamente tu regalo de navidad te lo doy cuando llegues de mexico peroooo es para que sepas que ya lo tienes, cuando vuelvas nos vamos para los Cerros de Mavecure para que te reconectes con Colombia mi niña hermosa.","l":"https://aventurecolombia.com/wp-content/uploads/2020/08/cerros-de-mavecure-llanos-©-frank-charton-1.jpg","t":"Mira el lugar al que vas a ir ❤️","e":""}}/*DATA_END*/;
+
+// Huella de los datos publicados: sirve para saber si un borrador guardado está desactualizado
+const BASE = (s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36);})(JSON.stringify(DATA));
 
 /* =================== TABLERO =================== */
 // d = día, a = posición en la cuadrícula, c = color, e = ilustración
@@ -361,8 +365,13 @@ function openEditor(){
     if(p===null) return;
     if(p!==EDIT_PIN){ toast('PIN incorrecto'); return; }
   }
-  let draft=null; try{ draft=JSON.parse(ls.get('adv_draft')||'null'); }catch(e){}
-  work = draft || JSON.parse(JSON.stringify(DATA));
+  // El borrador solo se usa si se hizo sobre ESTA versión publicada (o se acaba de guardar).
+  // Antes se usaba siempre, y un borrador viejo de otro navegador pisaba los mensajes nuevos.
+  let draft=null; try{ draft=JSON.parse(ls.get('adv_draft2')||'null'); }catch(e){}
+  ls.del('adv_draft');
+  const fresh = draft && draft.work && (draft.base===BASE || (draft.savedAt && Date.now()-draft.savedAt<15*60e3));
+  work = fresh ? draft.work : JSON.parse(JSON.stringify(DATA));
+  if(draft && !fresh) ls.del('adv_draft2');
   for(let d=1; d<=24; d++) if(!work[d]) work[d]={m:'',l:'',t:'',e:''};
   const body=$('edBody'); body.innerHTML='';
   for(let d=1; d<=24; d++){
@@ -378,11 +387,11 @@ function openEditor(){
     const [ta,li,lt,em]=[box.querySelector('textarea'),...box.querySelectorAll('input')];
     ta.value=work[d].m||''; li.value=work[d].l||''; lt.value=work[d].t||''; em.value=work[d].e||'';
     const hs=box.querySelector('h3 span');
-    const upd=()=>{ work[d]={m:ta.value,l:li.value,t:lt.value,e:em.value}; ls.set('adv_draft',JSON.stringify(work)); hs.textContent=(em.value.trim()||tile.e)+' Día '+d+' · '+weekday(d).toLowerCase(); };
+    const upd=()=>{ work[d]={m:ta.value,l:li.value,t:lt.value,e:em.value}; saveDraft(); hs.textContent=(em.value.trim()||tile.e)+' Día '+d+' · '+weekday(d).toLowerCase(); };
     [ta,li,lt,em].forEach(x=>x.addEventListener('input',upd));
     const q=box.querySelector('.quick');
     QUICK.forEach(x=>{ const bt=document.createElement('button'); bt.type='button'; bt.textContent=x; bt.onclick=()=>{ em.value=x; upd(); }; q.appendChild(bt); });
-    upd();
+    hs.textContent=(em.value.trim()||tile.e)+' Día '+d+' · '+weekday(d).toLowerCase();
     box.querySelector('button').onclick=()=>{
       const old=DATA[d]; DATA[d]=work[d]; showGift(d,false); DATA[d]=old;
     };
@@ -400,49 +409,103 @@ $('edSim').onchange=e=>{
 $('edReset').onclick=()=>{ ls.del('adv_open_'+YEAR); render(); toast('Listo: ya no hay regalos marcados como abiertos'); };
 $('edClose').onclick=()=>$('editor').classList.remove('show');
 
+/* ---------- Guardado ---------- */
+// Repositorio donde vive la web (para guardar directo en GitHub sin descargar nada)
+const GH = {owner:'NovaG0', repo:'LoveCalendario', branch:'main', path:'index.html'};
+
 const S0='/*DATA'+'_START*/', S1='/*DATA'+'_END*/';
+const toJson = obj => JSON.stringify(obj,null,0).replace(/</g,'\\u003c').replace(/\},"/g,'},\n"');
+function saveDraft(savedAt){ ls.set('adv_draft2', JSON.stringify({base:BASE, work, savedAt:savedAt||0})); }
+function buildHtml(src, json){
+  const a=src.indexOf(S0), b=src.indexOf(S1);
+  if(a<0||b<0||b<a) throw new Error('No encontré el bloque de datos en ese archivo. ¿Elegiste el archivo correcto?');
+  return src.slice(0,a+S0.length)+json+src.slice(b);
+}
+function downloadHtml(text){
+  const l=document.createElement('a');
+  l.href=URL.createObjectURL(new Blob([text],{type:'text/html'}));
+  l.download='index.html'; document.body.appendChild(l); l.click(); l.remove();
+}
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')), c=>c.charCodeAt(0)));
+function b64enc(str){
+  const bytes=new TextEncoder().encode(str); let bin='';
+  for(let i=0;i<bytes.length;i+=0x8000) bin+=String.fromCharCode.apply(null, bytes.subarray(i,i+0x8000));
+  return btoa(bin);
+}
+function askToken(){
+  const t=prompt(
+    'Pega tu token de GitHub (solo se pide una vez y se queda guardado SOLO en este navegador).\n\n'+
+    'Cómo crearlo: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.\n'+
+    'Repository access: Only select repositories → '+GH.repo+'.\nPermissions → Contents: Read and write.');
+  if(t && t.trim()){ ls.set('adv_gh_token', t.trim()); return t.trim(); }
+  return null;
+}
+async function saveToGitHub(token, json){
+  const api='https://api.github.com/repos/'+GH.owner+'/'+GH.repo+'/contents/'+GH.path;
+  const hdr={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+  const r=await fetch(api+'?ref='+GH.branch+'&t='+Date.now(),{headers:hdr,cache:'no-store'});
+  if(r.status===401||r.status===403||r.status===404){ ls.del('adv_gh_token'); throw new Error('GitHub rechazó el token ('+r.status+'). Revisa que tenga permiso "Contents: Read and write" sobre '+GH.repo+' y vuelve a intentarlo.'); }
+  if(!r.ok) throw new Error('GitHub respondió '+r.status);
+  const cur=await r.json();
+  const html=buildHtml(b64dec(cur.content), json);
+  const p=await fetch(api,{method:'PUT',headers:hdr,body:JSON.stringify({
+    message:'Actualizar mensajes del calendario', content:b64enc(html), sha:cur.sha, branch:GH.branch})});
+  if(!p.ok){ const e=await p.json().catch(()=>({})); throw new Error('No se pudo guardar en GitHub ('+p.status+(e.message?': '+e.message:'')+')'); }
+}
+
+$('edToken').onclick=()=>{
+  if(ls.get('adv_gh_token') && confirm('Ya hay un token guardado en este navegador. ¿Quitarlo?')){ ls.del('adv_gh_token'); toast('Token borrado de este navegador'); return; }
+  if(askToken()) toast('Token guardado. Ya puedes usar 💾 Guardar cambios');
+};
+
 $('edSave').onclick=async()=>{
-  const json=JSON.stringify(work,null,0).replace(/</g,'\\u003c').replace(/\},"/g,'},\n"');
-  const build=src=>{
-    const a=src.indexOf(S0), b=src.indexOf(S1);
-    if(a<0||b<0||b<a) throw new Error('No encontré el bloque de datos en ese archivo. ¿Elegiste el archivo correcto?');
-    return src.slice(0,a+S0.length)+json+src.slice(b);
-  };
-  const download=text=>{
-    const l=document.createElement('a');
-    l.href=URL.createObjectURL(new Blob([text],{type:'text/html'}));
-    l.download='index.html'; document.body.appendChild(l); l.click(); l.remove();
-  };
+  const json=toJson(work);
   const hosted=/^https?:/.test(location.protocol);
-  let next=null;
-  try{
-    if(hosted){
-      // Web publicada: no se puede escribir en el servidor. Descargamos el index.html ya actualizado.
-      const src=await (await fetch(location.href.split('#')[0].split('?')[0],{cache:'no-store'})).text();
-      download(build(src));
-      alert('Listo: se descargó "index.html" con tus cambios.\n\nSúbelo a tu repositorio de GitHub (Add file → Upload files), reemplazando el anterior, y haz Commit. En 1–2 minutos la web se actualiza.');
+  const btn=$('edSave');
+  if(hosted){
+    // Web publicada: se guarda directo en el repositorio de GitHub con la API (gratis).
+    let token=ls.get('adv_gh_token') || askToken();
+    if(!token){
+      if(confirm('Sin token no puedo guardar directo en GitHub.\n\n¿Descargar el index.html con tus cambios para subirlo a mano?')){
+        const src=await (await fetch(location.href.split('#')[0].split('?')[0],{cache:'no-store'})).text();
+        downloadHtml(buildHtml(src,json));
+      }
       return;
     }
-    // Archivo abierto desde el computador (Chrome/Edge): se reescribe el mismo archivo.
+    btn.disabled=true; btn.textContent='Guardando…';
+    try{
+      await saveToGitHub(token, json);
+      for(const k in work) DATA[k]=work[k];
+      saveDraft(Date.now());
+      render();
+      alert('¡Guardado en GitHub! ✅\n\nLa web publicada se actualiza sola en 1–2 minutos (recarga la página para verlo).');
+    }catch(err){
+      alert((err&&err.message)||String(err));
+    }finally{ btn.disabled=false; btn.textContent='💾 Guardar cambios'; }
+    return;
+  }
+  // Archivo abierto desde el computador (Chrome/Edge): se reescribe el mismo archivo.
+  let next=null;
+  try{
     if(!window.showOpenFilePicker) throw new Error('Este navegador no permite guardar directo en el archivo');
     toast('Elige ESTE mismo archivo HTML para actualizarlo',4000);
     const [handle]=await showOpenFilePicker({types:[{description:'Archivo HTML',accept:{'text/html':['.html','.htm']}}]});
-    next=build(await (await handle.getFile()).text());
+    next=buildHtml(await (await handle.getFile()).text(), json);
     let perm=await handle.queryPermission({mode:'readwrite'});
     if(perm!=='granted') perm=await handle.requestPermission({mode:'readwrite'});
     if(perm!=='granted') throw new Error('Permiso de escritura denegado');
     const w=await handle.createWritable(); await w.write(next); await w.close();
-    ls.del('adv_draft');
+    ls.del('adv_draft2');
     toast('¡Guardado! Recargando…',3000);
     setTimeout(()=>location.reload(),1300);
   }catch(err){
     if(err && err.name==='AbortError') return;
-    if(next){ // no se pudo escribir directo: descargamos el archivo ya actualizado
-      download(next);
+    if(next){
+      downloadHtml(next); ls.del('adv_draft2');
       alert('No pude escribir directo en el archivo, pero se descargó "index.html" con tus cambios.\n\nReemplaza tu archivo con ese (o súbelo a GitHub).');
     } else {
       try{ await navigator.clipboard.writeText(json); }catch(e){}
-      alert('No pude guardar ('+(err&&err.message||err)+').\n\nTus cambios siguen guardados en este navegador. Prueba de nuevo desde Chrome o Edge en un computador.');
+      alert('No pude guardar ('+(err&&err.message||err)+').\n\nTus cambios siguen guardados en este navegador.');
     }
   }
 };

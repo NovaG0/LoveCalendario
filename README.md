@@ -35,14 +35,25 @@ El editor está oculto para que no lo vea quien recibe el regalo:
 
 PIN por defecto: `1234` (cámbialo en la línea `EDIT_PIN` de `index.html`).
 
-Para que **Guardar cambios** reescriba el código solo:
+### Guardar sin descargar ni subir nada (recomendado)
 
-1. Abre **`index.html` desde tu computador** (doble clic) con **Chrome o Edge**.
-2. Entra al editor, escribe frases, textos o enlaces y pulsa **💾 Guardar cambios**.
-3. Elige ese mismo `index.html`. Se actualiza solo y la página se recarga.
-4. Sube el `index.html` actualizado al repositorio (en GitHub: *Add file → Upload files*, o `git add . && git commit && git push`).
+Desde la web publicada, **💾 Guardar cambios** escribe directo en el repositorio con la API de GitHub (gratis).
+Solo hace falta un token, una vez por navegador:
 
-> En la web publicada (GitHub Pages) el editor sirve para escribir y ver la vista previa, pero el guardado automático solo funciona sobre el archivo local.
+1. GitHub → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+2. *Repository access*: **Only select repositories** → `LoveCalendario`.
+3. *Permissions → Repository permissions → Contents*: **Read and write**. Genera y copia el token.
+4. En el editor pulsa **🔑 Token de GitHub** (o directamente Guardar) y pégalo. Queda guardado solo en ese navegador.
+
+Al guardar se hace un commit y la web se actualiza en 1–2 minutos.
+
+### Sin token
+
+- Abierto desde el computador (Chrome/Edge): Guardar reescribe el propio `index.html`.
+- En la web publicada sin token: ofrece descargar el `index.html` para subirlo a mano.
+
+> Los borradores sin guardar quedan en el navegador, pero solo se usan si se hicieron sobre la versión publicada actual
+> (antes un borrador viejo de otro navegador podía pisar los mensajes nuevos).
 
 ## Probar sin esperar a diciembre
 
